@@ -1,8 +1,21 @@
 import { useEffect, useState } from "react";
 import useApi from "../services/api/useApi";
 
+interface ApiResponse {
+  all: string;
+  type: string;
+  listType: string[];
+}
+
+interface RootResponse {
+  data: {
+    [key: string]: ApiResponse;
+  };
+}
+
 export default function Navbar() {
-  const { data, loading, error } = useApi();
+  const baseurl = import.meta.env.VITE_BASE_API_URL;
+  const { data, loading, error } = useApi<RootResponse>(baseurl);
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {

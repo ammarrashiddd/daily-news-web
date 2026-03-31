@@ -1,20 +1,7 @@
 import { useEffect, useState } from "react";
 
-interface ApiResponse {
-  all: string;
-  type: string;
-  listType: string[];
-}
-
-interface RootResponse {
-  data: {
-    [key: string]: ApiResponse;
-  };
-}
-
-export default function useApi() {
-  const VITE_BASE_API_URL = import.meta.env.VITE_BASE_API_URL;
-  const [data, setData] = useState<RootResponse | null>(null);
+export default function useApi<T>(url: string) {
+  const [data, setData] = useState<T | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
@@ -25,13 +12,13 @@ export default function useApi() {
         setLoading(true);
         setError(null);
 
-        const response = await fetch(VITE_BASE_API_URL, {
+        const response = await fetch(url, {
           signal: controller.signal,
         });
         if (!response.ok) {
           throw new Error(`HTTP error! status: ${response.status}`);
         }
-        const result: RootResponse = await response.json();
+        const result: T = await response.json();
         setData(result);
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError")
@@ -46,7 +33,7 @@ export default function useApi() {
     return () => {
       controller.abort();
     };
-  }, [VITE_BASE_API_URL]);
+  }, [url]);
 
   return { data, loading, error };
 }
