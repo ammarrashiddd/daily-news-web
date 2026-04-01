@@ -1,24 +1,21 @@
 import { useState } from "react";
-import useHeadline from "../services/api/useHeadline";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
   CalendarIcon,
 } from "@phosphor-icons/react";
 
-export default function Headline() {
-  const { data, loading, error } = useHeadline();
+interface NewsItems {
+  title: string;
+  link: string;
+  contentSnippet: string;
+  isoDate: string;
+  image: { small: string; large: string };
+}
+
+export default function HeadlineNews({ items }: { items: NewsItems[] }) {
   const [page, setPage] = useState(1);
-  if (loading) return <div>Loading...</div>;
-  if (error) return <div>Error: {error}</div>;
-
-  const suffhledData = <T,>(array: T[]): T[] => {
-    return [...array].sort(() => Math.random() - 0.5);
-  };
-
-  const randomData = data?.data ? suffhledData(data.data).slice(0, 100) : [];
-
-  const item = randomData[page];
+  const item = items[page];
   if (!item) return <div>No data available</div>;
 
   return (
@@ -54,26 +51,28 @@ export default function Headline() {
         </div>
       </div>
 
-      <div className="min-w-full flex justify-center items-center mt-15 gap-5">
+      <div className="min-w-full flex justify-center items-center mt-15 gap-8">
         {page === 1 ? null : (
           <button
             onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
             className="text-dark-400 hover:cursor-pointer hover:text-blue-500 hover:scale-110 transition-transform duration-150"
           >
-            <ArrowLeftIcon size={28} />
+            <ArrowLeftIcon size={25} />
           </button>
         )}
 
-        <p className="body-large-semibold text-dark-400">{page}</p>
+        <p className="body-medium-semibold text-dark-400">{page}</p>
+        <p>dari</p>
+        <p className="body-medium-semibold text-dark-400">5</p>
 
-        {page === randomData.length ? null : (
+        {page === 5 ? null : (
           <button
             onClick={() =>
-              setPage((prev) => Math.min(prev + 1, randomData.length))
+              setPage((prev) => Math.min(prev + 1, items.length - 1))
             }
             className="text-dark-400 hover:cursor-pointer hover:text-blue-500 hover:scale-110 transition-transform duration-150"
           >
-            <ArrowRightIcon size={28} />
+            <ArrowRightIcon size={25} />
           </button>
         )}
       </div>

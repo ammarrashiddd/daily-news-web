@@ -30,7 +30,7 @@ export default function Navbar() {
 
   return (
     <nav
-      className={`fixed top-0 left-0 w-full p-4 z-50 transition-colors duration-300 
+      className={`fixed top-0 left-0 w-full p-4 z-50 transition-colors duration-300 border-b-2 border-gray-200 
         ${scrolled ? "bg-primary-600 text-white shadow-md" : "bg-white text-dark-700"}`}
     >
       <div className="max-w-7xl mx-auto flex justify-between items-center">
