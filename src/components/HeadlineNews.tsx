@@ -57,13 +57,13 @@ export default function HeadlineNews({ items }: { items: NewsItems[] }) {
             onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
             className="text-dark-400 hover:cursor-pointer hover:text-blue-500 hover:scale-110 transition-transform duration-150"
           >
-            <ArrowLeftIcon size={25} />
+            <ArrowLeftIcon size={22} />
           </button>
         )}
 
-        <p className="body-medium-semibold text-dark-400">{page}</p>
-        <p>dari</p>
-        <p className="body-medium-semibold text-dark-400">5</p>
+        <p className="body-small-regular text-dark-400">{page}</p>
+        <p className="body-small-regular text-dark-400">dari</p>
+        <p className="body-small-regular text-dark-400">5</p>
 
         {page === 5 ? null : (
           <button
@@ -72,7 +72,7 @@ export default function HeadlineNews({ items }: { items: NewsItems[] }) {
             }
             className="text-dark-400 hover:cursor-pointer hover:text-blue-500 hover:scale-110 transition-transform duration-150"
           >
-            <ArrowRightIcon size={25} />
+            <ArrowRightIcon size={22} />
           </button>
         )}
       </div>

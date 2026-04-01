@@ -4,8 +4,26 @@ import {
   PaperPlaneTiltIcon,
   YoutubeLogoIcon,
 } from "@phosphor-icons/react";
+import useApi from "../services/api/useApi";
+
+interface ApiResponse {
+  all: string;
+  type: string;
+  listType: string[];
+}
+
+interface RootResponse {
+  data: {
+    [key: string]: ApiResponse;
+  };
+}
 
 export default function Footer() {
+  const baseurl = import.meta.env.VITE_BASE_API_URL;
+  const { data, loading, error } = useApi<RootResponse>(baseurl);
+
+  if (loading) return <div>Loading...</div>;
+  if (error) return <div>Error: {error}</div>;
   return (
     <>
       <footer className="bg-[#2D3E50] text-white py-16 px-6 font-sans">
@@ -16,25 +34,10 @@ export default function Footer() {
               <div className="flex items-center gap-3">
                 {/* Logo Custom (Bentuk Simpul) */}
                 <div className="relative w-12 h-12">
-                  <svg
-                    viewBox="0 0 44 44"
-                    fill="none"
-                    xmlns="http://www.w3.org/2000/svg"
-                    className="w-full h-full"
-                  >
-                    <path
-                      d="M22 2C10.9543 2 2 10.9543 2 22C2 33.0457 10.9543 42 22 42C33.0457 42 42 33.0457 42 22"
-                      stroke="white"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                    />
-                    <path
-                      d="M12 12L32 32M32 12L12 32"
-                      stroke="white"
-                      strokeWidth="3"
-                      strokeLinecap="round"
-                    />
-                  </svg>
+                  <img
+                    src="/src/assets/logos/Standard Collection 10 White.svg"
+                    alt=""
+                  />
                 </div>
                 <span className="text-3xl font-bold tracking-tight">
                   Berita Kini
@@ -48,9 +51,18 @@ export default function Footer() {
               <div className="space-y-4">
                 <h4 className="text-lg font-semibold">Ikuti Kami</h4>
                 <div className="flex gap-3">
-                  <YoutubeLogoIcon size={32} />
-                  <InstagramLogoIcon size={32} />
-                  <FacebookLogoIcon size={32} />
+                  <YoutubeLogoIcon
+                    size={35}
+                    className="hover:cursor-pointer hover:scale-110 transition-all duration-50"
+                  />
+                  <InstagramLogoIcon
+                    size={35}
+                    className="hover:cursor-pointer hover:scale-110 transition-all duration-50"
+                  />
+                  <FacebookLogoIcon
+                    size={35}
+                    className="hover:cursor-pointer hover:scale-110 transition-all duration-50"
+                  />
                 </div>
               </div>
             </div>
@@ -59,22 +71,29 @@ export default function Footer() {
             <div className="md:col-span-5 grid grid-cols-2 gap-8">
               <div>
                 <h4 className="text-xl font-semibold mb-6">Telusuri</h4>
-                <ul className="space-y-4 text-gray-300">
-                  <button>Beranda</button>
-                  <button>Kesehatan</button>
-                  <button>Otomotif</button>
-                  <button>Politik</button>
-                  <button>Olahraga</button>
-                  <button>Nasional</button>
-                  <button>Internasional</button>
+                <ul className="flex flex-col items-start gap-4 text-white">
+                  {data?.data?.["CNN News"]?.listType.map((type: string) => (
+                    <button
+                      key={type}
+                      className="capitalize transition-all duration-50 hover:scale-105 hover:cursor-pointer"
+                    >
+                      {type.replace("-", " ")}
+                    </button>
+                  ))}
                 </ul>
               </div>
               <div>
                 <h4 className="text-xl font-semibold mb-6">Bantuan</h4>
-                <ul className="space-y-4 text-gray-300">
-                  <button>Kontak Kami</button>
-                  <button>Laporan Pembajakan</button>
-                  <button>Kebijakan</button>
+                <ul className="text-white flex flex-col items-start gap-4">
+                  <button className="hover:scale-105 transition-all duration-50 hover:cursor-pointer">
+                    Kontak Kami
+                  </button>
+                  <button className="hover:scale-105 transition-all duration-50 hover:cursor-pointer">
+                    Laporan Pembajakan
+                  </button>
+                  <button className="hover:scale-105 transition-all duration-50 hover:cursor-pointer">
+                    Kebijakan
+                  </button>
                 </ul>
               </div>
             </div>
@@ -88,9 +107,9 @@ export default function Footer() {
                 <input
                   type="email"
                   placeholder="Masukan email"
-                  className="w-full py-4 pl-4 pr-14 rounded-xl bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all"
+                  className="w-full py-4 pl-4 pr-14 rounded-md bg-white text-gray-900"
                 />
-                <button className="absolute right-2 p-2.5 bg-[#0095FF] text-white rounded-lg hover:bg-blue-600 transition-colors">
+                <button className="absolute right-1 p-2.5 bg-primary-500 text-white rounded-lg hover:cursor-pointer">
                   <PaperPlaneTiltIcon size={32} />
                 </button>
               </div>

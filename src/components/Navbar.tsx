@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import useApi from "../services/api/useApi";
+import { useNavigate } from "react-router";
 
 interface ApiResponse {
   all: string;
@@ -17,6 +18,7 @@ export default function Navbar() {
   const baseurl = import.meta.env.VITE_BASE_API_URL;
   const { data, loading, error } = useApi<RootResponse>(baseurl);
   const [scrolled, setScrolled] = useState(false);
+  const navigate = useNavigate();
 
   useEffect(() => {
     if (typeof window === "undefined") return;
@@ -51,6 +53,7 @@ export default function Navbar() {
         <div className="flex gap-5 text-dark-400 body-medium-semibold">
           <button
             className={`transition-all duration-50 hover:scale-105 ${scrolled ? "text-dark-50 hover:text-white" : "hover:text-primary-800"}`}
+            onClick={() => navigate("/")}
           >
             Beranda
           </button>
@@ -58,6 +61,7 @@ export default function Navbar() {
             <button
               key={type}
               className={`capitalize transition-all duration-50 hover:scale-105 ${scrolled ? "text-dark-50 hover:text-white" : "hover:text-primary-800"}`}
+              onClick={() => navigate(`cnn-news/${type}`)}
             >
               {type.replace("-", " ")}
             </button>
