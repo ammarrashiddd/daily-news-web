@@ -5,6 +5,7 @@ import {
   YoutubeLogoIcon,
 } from "@phosphor-icons/react";
 import useApi from "../services/api/useApi";
+import { useNavigate } from "react-router";
 
 interface ApiResponse {
   all: string;
@@ -21,6 +22,7 @@ interface RootResponse {
 export default function Footer() {
   const baseurl = import.meta.env.VITE_BASE_API_URL;
   const { data, loading, error } = useApi<RootResponse>(baseurl);
+  const navigate = useNavigate();
 
   if (loading) return <div>Loading...</div>;
   if (error) return <div>Error: {error}</div>;
@@ -76,6 +78,7 @@ export default function Footer() {
                     <button
                       key={type}
                       className="capitalize transition-all duration-50 hover:scale-105 hover:cursor-pointer"
+                      onClick={() => navigate(`/cnn-news/${type}`)}
                     >
                       {type.replace("-", " ")}
                     </button>

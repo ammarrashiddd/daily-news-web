@@ -35,7 +35,10 @@ export default function Navbar() {
       className={`fixed top-0 left-0 w-full p-4 z-50 transition-colors duration-300 border-b-2 border-gray-200 
         ${scrolled ? "bg-primary-600 text-white shadow-md" : "bg-white text-dark-700"}`}
     >
-      <div className="max-w-7xl mx-auto flex justify-between items-center">
+      <div
+        className="max-w-7xl mx-auto flex justify-between items-center hover:cursor-pointer"
+        onClick={() => navigate("/")}
+      >
         <div className="flex items-center gap-x-2">
           <img
             src={

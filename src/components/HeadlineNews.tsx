@@ -4,6 +4,7 @@ import {
   ArrowRightIcon,
   CalendarIcon,
 } from "@phosphor-icons/react";
+import { useNavigate, useParams } from "react-router";
 
 interface NewsItems {
   title: string;
@@ -30,7 +31,29 @@ export default function HeadlineNews({
 }) {
   const [page, setPage] = useState(1);
   const item = items[page];
+  const navigate = useNavigate();
+  const { type } = useParams();
+
   if (!item) return <div>No data available</div>;
+
+  const handleDetail = (e: React.MouseEvent) => {
+    e.preventDefault();
+
+    // Eksplorasi tipe dari link asli jika params.type tidak ada
+    const categoryFromLink = item.link.split("/")[3];
+    const finalType = type || categoryFromLink || "nasional";
+
+    // Buat slug dari judul
+    const slug = item.title
+      .toLowerCase()
+      .replace(/[^a-z0-9 ]/g, "")
+      .replace(/\s+/g, "-");
+
+    // Navigasi
+    navigate(`/cnn-news/${finalType}/${slug}`, {
+      state: { newsItem: item },
+    });
+  };
 
   return (
     <div className="max-w-7xl mx-auto h-auto">
@@ -42,7 +65,12 @@ export default function HeadlineNews({
           className={`${classCondition.width} pr-10 flex flex-col items-start gap-5`}
         >
           <h3 className="body-large-semibold">{classCondition.label}</h3>
-          <h3>{item.title}</h3>
+          <h3
+            onClick={handleDetail}
+            className="hover:cursor-pointer hover:underline underline-offset-4"
+          >
+            {item.title}
+          </h3>
           <p>{item.contentSnippet}</p>
           <p className="flex gap-3 justify-center items-center body-medium-regular">
             <CalendarIcon size={28} />
@@ -52,20 +80,19 @@ export default function HeadlineNews({
               year: "numeric",
             })}
           </p>
-          <a
-            href={item.link}
-            target="_blank"
-            rel="noopener noreferrer"
+          <button
+            onClick={handleDetail}
             className="text-primary-600 hover:underline"
           >
             Baca selengkapnya
-          </a>
+          </button>
         </div>
         <div className={`${classCondition.width} ${classCondition.padding}`}>
           <img
             src={item.image?.large || ""}
             alt={item.title}
-            className="rounded-xl"
+            onClick={handleDetail}
+            className="rounded-xl hover:cursor-pointer hover:brightness-80"
           />
         </div>
       </div>

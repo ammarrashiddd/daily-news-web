@@ -1,3 +1,5 @@
+import { useNavigate, useParams } from "react-router";
+
 interface NewsItems {
   title: string;
   link: string;
@@ -17,6 +19,9 @@ export default function PopulerNews({
   margin?: string;
   divide?: string;
 }) {
+  const { type } = useParams();
+  const navigate = useNavigate();
+
   // Format tanggal ke format Indonesia
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -24,6 +29,21 @@ export default function PopulerNews({
       day: "numeric",
       month: "short",
       year: "numeric",
+    });
+  };
+
+  const handleDetail = (item: NewsItems) => {
+    // Ambil kategori dari link item tersebut
+    const categoryFromLink = item.link.split("/")[3];
+    const finalType = type || categoryFromLink || "nasional";
+
+    const slug = item.title
+      .toLowerCase()
+      .replace(/[^a-z0-9 ]/g, "")
+      .replace(/\s+/g, "-");
+
+    navigate(`/cnn-news/${finalType}/${slug}`, {
+      state: { newsItem: item },
     });
   };
 
@@ -45,7 +65,8 @@ export default function PopulerNews({
                   <img
                     src={item.image.small}
                     alt={item.title}
-                    className="w-full h-full object-cover"
+                    onClick={() => handleDetail(item)}
+                    className="w-full h-full object-cover hover:cursor-pointer hover:brightness-80"
                   />
                 </div>
                 {/* Nomor */}
@@ -56,10 +77,20 @@ export default function PopulerNews({
 
               {/* Teks */}
               <div className="flex flex-col justify-between">
-                <p className="body-medium-semibold">{item.title}</p>
+                <p
+                  className="body-medium-semibold hover:underline underline-offset-2"
+                  onClick={() => handleDetail(item)}
+                >
+                  {item.title}
+                </p>
 
-                <div className="mt-2 flex items-center gap-2 text-[10px] font-medium">
-                  <span className="text-blue-500 uppercase">{category}</span>
+                <div className="mt-2 flex items-center gap-2 body-xs-medium text-gray-500">
+                  <span
+                    className="text-blue-500 uppercase hover:underline underline-offset-2"
+                    onClick={() => navigate(`/cnn-news/${category}`)}
+                  >
+                    {category}
+                  </span>
                   <span className="text-gray-300">•</span>
                   <span className="text-gray-400">
                     {formatDate(item.isoDate)}
