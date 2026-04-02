@@ -5,6 +5,7 @@ import { BrowserRouter, Route, Routes } from "react-router";
 import Homepage from "./pages/Homepage";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import CategoryPage from "./pages/CategoryPage";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
@@ -12,6 +13,7 @@ createRoot(document.getElementById("root")!).render(
       <Navbar />
       <Routes>
         <Route path="/" element={<Homepage />} />
+        <Route path="/cnn-news/:type" element={<CategoryPage />} />
       </Routes>
       <Footer />
     </BrowserRouter>

@@ -6,7 +6,17 @@ interface NewsItems {
   image: { small: string; large: string };
 }
 
-export default function PopulerNews({ items }: { items: NewsItems[] }) {
+export default function PopulerNews({
+  items,
+  direction,
+  margin,
+  divide,
+}: {
+  items: NewsItems[];
+  direction: string;
+  margin?: string;
+  divide?: string;
+}) {
   // Format tanggal ke format Indonesia
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
@@ -18,9 +28,9 @@ export default function PopulerNews({ items }: { items: NewsItems[] }) {
   };
 
   return (
-    <div className="my-12 w-full h-auto">
-      <div className="grid grid-cols-3 gap-12 divide-x-2 divide-gray-200 justify-between">
-        {items.slice(0, 3).map((item, index) => {
+    <div className={` ${margin} w-full h-auto}`}>
+      <div className={`grid ${direction} gap-12 ${divide} justify-between`}>
+        {items.slice(0, 6).map((item, index) => {
           // Ambil kategori dari link berita
           const category = item.link.split("/")[3] || "Umum";
 

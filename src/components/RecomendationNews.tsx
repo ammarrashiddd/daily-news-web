@@ -15,9 +15,13 @@ export default function RecomendationNews({ items }: { items: NewsItems[] }) {
   if (!item) return <div>No data available</div>;
 
   const displayItems = items.slice((page - 1) * 8, page * 8);
+  const totalpage = Math.ceil(items.length / 8);
   return (
     <section className="max-w-7xl mx-auto py-12">
-      <div className="grid grid-cols-4 gap-x-6 gap-y-10 mb-10">
+      <div
+        className="grid grid-cols-4 gap-x-6 gap-y-10 mb-10 animate-fade"
+        key={page}
+      >
         {displayItems.map((item, index) => {
           const category = item.link?.split("/")[3] || "Nasional";
 
@@ -62,21 +66,27 @@ export default function RecomendationNews({ items }: { items: NewsItems[] }) {
         </p>
 
         <div className="flex items-center gap-1">
-          <button
-            className="p-2 text-gray-400 hover:text-primary-500 flex items-center gap-1 body-small-regular"
-            onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
-          >
-            <ArrowLeftIcon size={16} /> Previous
-          </button>
+          {page === 1 ? (
+            ""
+          ) : (
+            <button
+              className="p-2 text-gray-400 hover:text-primary-500 flex items-center gap-1 body-small-regular"
+              onClick={() => setPage((prev) => Math.max(prev - 1, 1))}
+            >
+              <ArrowLeftIcon size={16} /> Previous
+            </button>
+          )}
 
-          <button
-            className="p-2 text-gray-400 hover:text-primary-500 flex items-center gap-1 body-small-regular"
-            onClick={() =>
-              setPage((prev) => Math.min(prev + 1, items.length - 1))
-            }
-          >
-            Next <ArrowRightIcon size={16} />
-          </button>
+          {page === totalpage ? (
+            ""
+          ) : (
+            <button
+              className="p-2 text-gray-400 hover:text-primary-500 flex items-center gap-1 body-small-regular"
+              onClick={() => setPage((prev) => Math.min(prev + 1, totalpage))}
+            >
+              Next <ArrowRightIcon size={16} />
+            </button>
+          )}
         </div>
       </div>
     </section>

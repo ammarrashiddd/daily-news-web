@@ -28,15 +28,28 @@ export default function Homepage() {
 
   return (
     <>
-      <section className="pt-30 w-full h-auto">
-        <HeadlineNews items={headlineData} />
+      <section className="pt-30 max-w-7xl mx-auto h-auto">
+        <HeadlineNews
+          items={headlineData}
+          classCondition={{
+            direction: "flex-row",
+            label: "Headline",
+            width: "w-1/2",
+            margin: "mt-15",
+          }}
+        />
       </section>
 
       <section className="h-auto max-w-7xl mx-auto mt-20 mb-20">
         <p className="border-l-4 border-primary-500 body-medium-semibold pl-2 py-1">
           Berita Terpopuler
         </p>
-        <PopulerNews items={populerData} />
+        <PopulerNews
+          items={populerData}
+          direction="grid-cols-3"
+          margin="my-12"
+          divide="divide-x-2 divide-gray-200"
+        />
       </section>
 
       <section className="h-auto max-w-7xl mx-auto mt-20">

@@ -13,16 +13,35 @@ interface NewsItems {
   image: { small: string; large: string };
 }
 
-export default function HeadlineNews({ items }: { items: NewsItems[] }) {
+interface ClassCondition {
+  direction: string;
+  label?: string;
+  width: string;
+  padding?: string;
+  margin: string;
+}
+
+export default function HeadlineNews({
+  items,
+  classCondition,
+}: {
+  items: NewsItems[];
+  classCondition: ClassCondition;
+}) {
   const [page, setPage] = useState(1);
   const item = items[page];
   if (!item) return <div>No data available</div>;
 
   return (
     <div className="max-w-7xl mx-auto h-auto">
-      <div key={page} className="flex flex-row justify-between animate-fade">
-        <div className="w-1/2 pr-10 flex flex-col items-start gap-5">
-          <h3 className="body-large-semibold">Headline</h3>
+      <div
+        key={page}
+        className={`flex ${classCondition.direction} justify-between animate-fade`}
+      >
+        <div
+          className={`${classCondition.width} pr-10 flex flex-col items-start gap-5`}
+        >
+          <h3 className="body-large-semibold">{classCondition.label}</h3>
           <h3>{item.title}</h3>
           <p>{item.contentSnippet}</p>
           <p className="flex gap-3 justify-center items-center body-medium-regular">
@@ -42,7 +61,7 @@ export default function HeadlineNews({ items }: { items: NewsItems[] }) {
             Baca selengkapnya
           </a>
         </div>
-        <div className="w-1/2">
+        <div className={`${classCondition.width} ${classCondition.padding}`}>
           <img
             src={item.image?.large || ""}
             alt={item.title}
@@ -51,7 +70,9 @@ export default function HeadlineNews({ items }: { items: NewsItems[] }) {
         </div>
       </div>
 
-      <div className="min-w-full flex justify-center items-center mt-15 gap-8">
+      <div
+        className={`min-w-full flex justify-center items-center ${classCondition.margin} gap-8`}
+      >
         {page === 1 ? null : (
           <button
             onClick={() => setPage((prev) => Math.max(prev - 1, 1))}

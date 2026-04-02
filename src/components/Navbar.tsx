@@ -61,7 +61,7 @@ export default function Navbar() {
             <button
               key={type}
               className={`capitalize transition-all duration-50 hover:scale-105 ${scrolled ? "text-dark-50 hover:text-white" : "hover:text-primary-800"}`}
-              onClick={() => navigate(`cnn-news/${type}`)}
+              onClick={() => navigate(`/cnn-news/${type}`)}
             >
               {type.replace("-", " ")}
             </button>
