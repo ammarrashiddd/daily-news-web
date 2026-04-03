@@ -4,7 +4,7 @@ import {
   ArrowRightIcon,
   CalendarIcon,
 } from "@phosphor-icons/react";
-import { useNavigate, useParams } from "react-router";
+import useDetailNavigation from "../../hooks/utils/useDetailNavigation";
 
 interface NewsItems {
   title: string;
@@ -31,29 +31,9 @@ export default function HeadlineNews({
 }) {
   const [page, setPage] = useState(1);
   const item = items[page];
-  const navigate = useNavigate();
-  const { type } = useParams();
+  const { goToDetail } = useDetailNavigation();
 
   if (!item) return <div>No data available</div>;
-
-  const handleDetail = (e: React.MouseEvent) => {
-    e.preventDefault();
-
-    // Eksplorasi tipe dari link asli jika params.type tidak ada
-    const categoryFromLink = item.link.split("/")[3];
-    const finalType = type || categoryFromLink;
-
-    // Buat slug dari judul
-    const slug = item.title
-      .toLowerCase()
-      .replace(/[^a-z0-9 ]/g, "")
-      .replace(/\s+/g, "-");
-
-    // Navigasi
-    navigate(`/cnn-news/${finalType}/${slug}`, {
-      state: { newsItem: item, allNews: items },
-    });
-  };
 
   return (
     <div className="max-w-7xl mx-auto h-auto">
@@ -66,7 +46,7 @@ export default function HeadlineNews({
         >
           <h3 className="body-large-semibold">{classCondition.label}</h3>
           <h3
-            onClick={handleDetail}
+            onClick={() => goToDetail(item, items)}
             className="hover:cursor-pointer hover:underline underline-offset-4"
           >
             {item.title}
@@ -81,7 +61,7 @@ export default function HeadlineNews({
             })}
           </p>
           <button
-            onClick={handleDetail}
+            onClick={() => goToDetail(item, items)}
             className="text-primary-600 hover:underline"
           >
             Baca selengkapnya
@@ -91,7 +71,7 @@ export default function HeadlineNews({
           <img
             src={item.image?.large || ""}
             alt={item.title}
-            onClick={handleDetail}
+            onClick={() => goToDetail(item, items)}
             className="rounded-xl hover:cursor-pointer hover:brightness-80"
           />
         </div>

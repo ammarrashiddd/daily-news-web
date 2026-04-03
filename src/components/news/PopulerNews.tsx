@@ -1,4 +1,5 @@
-import { useNavigate, useParams } from "react-router";
+import { useNavigate } from "react-router";
+import useDetailNavigation from "../../hooks/utils/useDetailNavigation";
 
 interface NewsItems {
   title: string;
@@ -19,8 +20,8 @@ export default function PopulerNews({
   margin?: string;
   divide?: string;
 }) {
-  const { type } = useParams();
   const navigate = useNavigate();
+  const { goToDetail } = useDetailNavigation();
 
   // Format tanggal ke format Indonesia
   const formatDate = (dateString: string) => {
@@ -29,21 +30,6 @@ export default function PopulerNews({
       day: "numeric",
       month: "short",
       year: "numeric",
-    });
-  };
-
-  const handleDetail = (item: NewsItems) => {
-    // Ambil kategori dari link item tersebut
-    const categoryFromLink = item.link.split("/")[3];
-    const finalType = type || categoryFromLink || "nasional";
-
-    const slug = item.title
-      .toLowerCase()
-      .replace(/[^a-z0-9 ]/g, "")
-      .replace(/\s+/g, "-");
-
-    navigate(`/cnn-news/${finalType}/${slug}`, {
-      state: { newsItem: item, allNews: items },
     });
   };
 
@@ -65,7 +51,7 @@ export default function PopulerNews({
                   <img
                     src={item.image.small}
                     alt={item.title}
-                    onClick={() => handleDetail(item)}
+                    onClick={() => goToDetail(item, items)}
                     className="w-full h-full object-cover hover:cursor-pointer hover:brightness-80"
                   />
                 </div>
@@ -79,7 +65,7 @@ export default function PopulerNews({
               <div className="flex flex-col justify-between">
                 <p
                   className="body-medium-semibold hover:underline underline-offset-2"
-                  onClick={() => handleDetail(item)}
+                  onClick={() => goToDetail(item, items)}
                 >
                   {item.title}
                 </p>

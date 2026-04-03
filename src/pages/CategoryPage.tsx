@@ -1,8 +1,8 @@
 import { useParams } from "react-router";
 import useCategory from "../services/api/useCategory";
-import HeadlineNews from "../components/HeadlineNews";
-import PopulerNews from "../components/PopulerNews";
-import RecomendationNews from "../components/RecomendationNews";
+import HeadlineNews from "../components/news/HeadlineNews";
+import PopulerNews from "../components/news/PopulerNews";
+import RecomendationNews from "../components/news/RecomendationNews";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
 import Breadcrumb from "../components/layout/Breadcrumb";

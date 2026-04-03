@@ -4,8 +4,8 @@ import {
   PaperPlaneTiltIcon,
   YoutubeLogoIcon,
 } from "@phosphor-icons/react";
-import useApi from "../services/api/useApi";
 import { useNavigate } from "react-router";
+import useApi from "../../services/api/useApi";
 
 interface ApiResponse {
   all: string;

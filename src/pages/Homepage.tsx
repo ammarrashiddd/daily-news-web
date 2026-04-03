@@ -1,9 +1,9 @@
 import { MagnifyingGlassIcon } from "@phosphor-icons/react";
-import HeadlineNews from "../components/HeadlineNews";
-import PopulerNews from "../components/PopulerNews";
-import RecomendationNews from "../components/RecomendationNews";
+import HeadlineNews from "../components/news/HeadlineNews";
+import PopulerNews from "../components/news/PopulerNews";
+import RecomendationNews from "../components/news/RecomendationNews";
 import useHeadline from "../services/api/useHeadline";
-import Iklan from "../components/Iklan";
+import Iklan from "../components/layout/Iklan";
 import { useMemo, useState } from "react";
 
 // Random data generator

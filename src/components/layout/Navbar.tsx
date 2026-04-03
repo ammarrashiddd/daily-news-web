@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import useApi from "../services/api/useApi";
+import useApi from "../../services/api/useApi";
 import { useNavigate } from "react-router";
 
 interface ApiResponse {

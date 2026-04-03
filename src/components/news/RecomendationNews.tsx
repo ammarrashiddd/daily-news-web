@@ -1,6 +1,7 @@
 import { ArrowLeftIcon, ArrowRightIcon } from "@phosphor-icons/react";
 import { useState } from "react";
-import { useNavigate, useParams } from "react-router";
+import { useNavigate } from "react-router";
+import useDetailNavigation from "../../hooks/utils/useDetailNavigation";
 
 interface NewsItems {
   title: string;
@@ -14,31 +15,13 @@ export default function RecomendationNews({ items }: { items: NewsItems[] }) {
   const [page, setPage] = useState(1);
   const item = items[page];
   const navigate = useNavigate();
-  const { type } = useParams();
+  const { goToDetail } = useDetailNavigation();
 
   if (!item) return <div>No data available</div>;
 
   const displayItems = items.slice((page - 1) * 8, page * 8);
   const totalpage = Math.ceil(items.length / 8);
 
-  const handleDetail = (e: React.MouseEvent) => {
-    e.preventDefault();
-
-    // Eksplorasi tipe dari link asli jika params.type tidak ada
-    const categoryFromLink = item.link.split("/")[3];
-    const finalType = type || categoryFromLink || "nasional";
-
-    // Buat slug dari judul
-    const slug = item.title
-      .toLowerCase()
-      .replace(/[^a-z0-9 ]/g, "")
-      .replace(/\s+/g, "-");
-
-    // Navigasi
-    navigate(`/cnn-news/${finalType}/${slug}`, {
-      state: { newsItem: item, allNews: items },
-    });
-  };
   return (
     <section className="max-w-7xl mx-auto py-12">
       <div
@@ -55,7 +38,7 @@ export default function RecomendationNews({ items }: { items: NewsItems[] }) {
                 <img
                   src={item.image.small}
                   alt={item.title}
-                  onClick={handleDetail}
+                  onClick={() => goToDetail(item, items)}
                   className="w-full h-full object-cover hover:cursor-pointer hover:brightness-80"
                 />
               </div>
@@ -64,7 +47,7 @@ export default function RecomendationNews({ items }: { items: NewsItems[] }) {
               <div className="space-y-3">
                 <h3
                   className="body-medium-semibold hover:cursor-pointer hover:underline underline-offset-2"
-                  onClick={handleDetail}
+                  onClick={() => goToDetail(item, items)}
                 >
                   {item.title}
                 </h3>
