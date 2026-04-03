@@ -35,11 +35,11 @@ export default function Navbar() {
       className={`fixed top-0 left-0 w-full p-4 z-50 transition-colors duration-300 border-b-2 border-gray-200 
         ${scrolled ? "bg-primary-600 text-white shadow-md" : "bg-white text-dark-700"}`}
     >
-      <div
-        className="max-w-7xl mx-auto flex justify-between items-center hover:cursor-pointer"
-        onClick={() => navigate("/")}
-      >
-        <div className="flex items-center gap-x-2">
+      <div className="max-w-7xl mx-auto flex justify-between items-center hover:cursor-pointer">
+        <div
+          className="flex items-center gap-x-2"
+          onClick={() => navigate("/")}
+        >
           <img
             src={
               scrolled
@@ -55,7 +55,7 @@ export default function Navbar() {
 
         <div className="flex gap-5 text-dark-400 body-medium-semibold">
           <button
-            className={`transition-all duration-50 hover:scale-105 ${scrolled ? "text-dark-50 hover:text-white" : "hover:text-primary-800"}`}
+            className={`transition-all duration-50 hover:cursor-pointer hover:scale-105 ${scrolled ? "text-dark-50 hover:text-white" : "hover:text-primary-800"}`}
             onClick={() => navigate("/")}
           >
             Beranda
@@ -63,7 +63,7 @@ export default function Navbar() {
           {data?.data?.["CNN News"]?.listType.map((type: string) => (
             <button
               key={type}
-              className={`capitalize transition-all duration-50 hover:scale-105 ${scrolled ? "text-dark-50 hover:text-white" : "hover:text-primary-800"}`}
+              className={`capitalize transition-all duration-50 hover:cursor-pointer hover:scale-105 ${scrolled ? "text-dark-50 hover:text-white" : "hover:text-primary-800"}`}
               onClick={() => navigate(`/cnn-news/${type}`)}
             >
               {type.replace("-", " ")}

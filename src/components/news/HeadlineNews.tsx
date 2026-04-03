@@ -77,6 +77,7 @@ export default function HeadlineNews({
         </div>
       </div>
 
+      {/* button next dan prev */}
       <div
         className={`min-w-full flex justify-center items-center ${classCondition.margin} gap-8`}
       >

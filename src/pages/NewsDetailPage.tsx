@@ -1,18 +1,19 @@
 import { useParams, useLocation } from "react-router";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Breadcrumb from "../components/layout/Breadcrumb";
+import PopulerNews from "../components/news/PopulerNews";
+import CommentSection from "../components/layout/CommentSection";
 
 export default function NewsDetailPage() {
   const { title } = useParams();
   const location = useLocation();
+  const [content, setContent] = useState("");
+  const [loading, setLoading] = useState(false);
 
   // Ambil data berita yang dikirim dari halaman sebelumnya
   const newsItem = location.state?.newsItem;
-  // // ambil semua data untuk populer
-  // const allNews = location.state?.allNews;
-
-  const [content, setContent] = useState("");
-  const [loading, setLoading] = useState(false);
+  // ambil semua berita yg dikirm dari halaman sebelumnya
+  const allItem = location.state?.allNews;
 
   useEffect(() => {
     const getFullContent = async () => {
@@ -20,7 +21,6 @@ export default function NewsDetailPage() {
 
       setLoading(true);
       try {
-        // PANGGIL SERVER PROXY LOKAL ANDA
         const response = await fetch(
           `http://localhost:5000/scrape?url=${encodeURIComponent(newsItem.link)}`,
         );
@@ -28,10 +28,19 @@ export default function NewsDetailPage() {
         if (!response.ok) throw new Error("Server error");
 
         const data = await response.json();
-        setContent(data.fullContent);
+
+        // cleaning berita
+        const rawContent = data.fullContent || "";
+
+        const cleanedContent = rawContent
+          .replace(/ADVERTISEMENT/g, "") // Hapus kata ADVERTISEMENT
+          .replace(/SCROLL TO CONTINUE WITH CONTENT/g, "") // Hapus kalimat instruksi scroll
+          .replace(/\n\s*\n/g, "\n\n") // Rapikan spasi antar paragraf yang kosong
+          .trim(); // Hapus spasi di awal & akhir konten
+
+        setContent(cleanedContent);
       } catch (err) {
         console.error("Scraping error:", err);
-        // Fallback ke snippet jika gagal
         setContent("");
       } finally {
         setLoading(false);
@@ -41,6 +50,24 @@ export default function NewsDetailPage() {
     getFullContent();
   }, [newsItem]);
 
+  const relatedNews = useMemo(() => {
+    // memastikan data sumber
+    if (!allItem || !Array.isArray(allItem)) return [];
+
+    // dapatkan link dan ambil array ke tiga dari link
+    const currentCategory = newsItem?.link?.split("/")[3]?.toLowerCase();
+
+    if (!currentCategory) return [];
+
+    return allItem
+      .filter((item) => {
+        const itemCategory = item.link.split("/")[3]?.toLowerCase();
+        // Cocokkan kategori & pastikan bukan berita yang sedang dibaca
+        return itemCategory === currentCategory && item.link !== newsItem?.link;
+      })
+      .slice(0, 3);
+  }, [allItem, newsItem]);
+
   return (
     <>
       <div className="mt-30 mb-10 max-w-7xl mx-auto h-auto">
@@ -49,19 +76,27 @@ export default function NewsDetailPage() {
       <div className="max-w-7xl mx-auto h-auto mb-20 flex flex-row">
         <div className="w-2/3 h-full mr-10">
           <div className="mb-10">
-            <h2 className="text-4xl font-extrabold leading-tight mb-6">
-              {newsItem?.title || title?.replace(/-/g, " ")}
+            <h2 className="mb-6">
+              {loading ? (
+                <div className="h-10 bg-gray-200 rounded-md w-3/4 mb-6 animate-pulse"></div>
+              ) : (
+                newsItem?.title || title?.replace(/-/g, " ")
+              )}
             </h2>
 
             {/* Gambar Utama */}
-            <img
-              src={newsItem?.image?.large}
-              className="w-full rounded-2xl mb-8 shadow-lg"
-              alt={title}
-            />
+            {loading ? (
+              <div className="w-full aspect-video bg-gray-200 rounded-2xl mb-8 animate-pulse shadow-sm"></div>
+            ) : (
+              <img
+                src={newsItem?.image?.large}
+                className="w-full rounded-2xl mb-8 shadow-lg"
+                alt={title}
+              />
+            )}
 
             {/* Konten Berita */}
-            <div className="prose prose-lg max-w-none text-gray-700">
+            <div className="text-dark-500">
               {loading ? (
                 <div className="space-y-4">
                   <div className="h-4 bg-gray-200 rounded w-full animate-pulse"></div>
@@ -81,7 +116,35 @@ export default function NewsDetailPage() {
             </div>
           </div>
         </div>
-        <div className="w-1/3 h-full">suhdfdo</div>
+        <div className="w-1/3 h-full">
+          <p className="border-l-4 border-primary-500 body-medium-semibold pl-2 py-1 mb-8">
+            Berita Terpopuler
+          </p>
+          {allItem && allItem.length > 0 ? (
+            <PopulerNews items={allItem} direction={"grid-cols-1"} />
+          ) : (
+            <div className="text-gray-500 text-center py-8">
+              Tidak ada rekomendasi berita lainnya
+            </div>
+          )}
+        </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto h-auto">
+        <CommentSection />
+      </div>
+
+      <div className="max-w-7xl mx-auto h-auto mb-20">
+        <p className="border-l-4 border-primary-500 body-medium-semibold pl-2 py-1 mb-8">
+          Berita Terkait
+        </p>
+        {allItem && allItem.length > 0 ? (
+          <PopulerNews items={relatedNews} direction={"grid-cols-3"} />
+        ) : (
+          <div className="text-gray-500 text-center py-8">
+            Tidak ada rekomendasi berita lainnya
+          </div>
+        )}
       </div>
     </>
   );

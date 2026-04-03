@@ -3,7 +3,6 @@ import HeadlineNews from "../components/news/HeadlineNews";
 import PopulerNews from "../components/news/PopulerNews";
 import RecomendationNews from "../components/news/RecomendationNews";
 import useHeadline from "../services/api/useHeadline";
-import Iklan from "../components/layout/Iklan";
 import { useMemo, useState } from "react";
 
 // Random data generator
@@ -98,11 +97,6 @@ export default function Homepage() {
             </p>
           </div>
         )}
-      </section>
-
-      {/* iklan */}
-      <section className="mt-20 mb-20 max-w-7xl mx-auto h-auto">
-        <Iklan />
       </section>
     </>
   );
