@@ -3,10 +3,10 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 import { BrowserRouter, Route, Routes } from "react-router";
 import Homepage from "./pages/Homepage";
-import Navbar from "./components/Navbar";
-import Footer from "./components/Footer";
 import CategoryPage from "./pages/CategoryPage";
 import NewsDetailPage from "./pages/NewsDetailPage";
+import Navbar from "./components/layout/Navbar";
+import Footer from "./components/layout/Footer";
 
 createRoot(document.getElementById("root")!).render(
   <StrictMode>

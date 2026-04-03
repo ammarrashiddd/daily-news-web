@@ -4,10 +4,10 @@ import { Link, useLocation } from "react-router";
 export default function Breadcrumb() {
   const location = useLocation();
   const segments = location.pathname.split("/").filter(Boolean);
-  // contoh: "/cnn-news/politik/korupsi" → ["cnn-news","politik","korupsi"]
 
   return (
     <nav className="flex items-center gap-2 text-xs md:text-sm mb-8 animate-fade">
+      {/* link beranda selalu ada, lalu link kategori, lalu link detail (jika ada) */}
       <Link
         to="/"
         className="text-gray-400 hover:text-primary-500 transition-colors"
@@ -27,7 +27,7 @@ export default function Breadcrumb() {
             <CaretRightIcon size={12} weight="bold" className="text-gray-300" />
             {isLast ? (
               <span className="text-primary-600 font-bold capitalize">
-                {segment.replace("-", " ")}
+                Detail
               </span>
             ) : (
               <Link

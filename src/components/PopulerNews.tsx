@@ -43,7 +43,7 @@ export default function PopulerNews({
       .replace(/\s+/g, "-");
 
     navigate(`/cnn-news/${finalType}/${slug}`, {
-      state: { newsItem: item },
+      state: { newsItem: item, allNews: items },
     });
   };
 

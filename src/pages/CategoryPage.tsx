@@ -5,6 +5,7 @@ import PopulerNews from "../components/PopulerNews";
 import RecomendationNews from "../components/RecomendationNews";
 import { MagnifyingGlassIcon } from "@phosphor-icons/react";
 import { useMemo, useState } from "react";
+import Breadcrumb from "../components/layout/Breadcrumb";
 
 // Random data generator
 const shuffledData = <T,>(array: T[]): T[] => {
@@ -54,9 +55,13 @@ export default function CategoryPage() {
 
   return (
     <>
+      <div className="mt-30 mb-10 max-w-7xl mx-auto h-auto">
+        <Breadcrumb />
+      </div>
+
       {/* headline dan populer di atas, rekomendasi di bawah */}
-      <div className="mt-30 mb-20 max-w-7xl mx-auto h-auto flex flex-row">
-        <section className="max-w-2/3">
+      <div className="mb-20 max-w-7xl mx-auto h-auto flex flex-row">
+        <section className="max-w-2/3 ">
           <HeadlineNews
             items={allCategorizedData.headlineData}
             classCondition={{

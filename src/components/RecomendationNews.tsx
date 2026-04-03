@@ -36,7 +36,7 @@ export default function RecomendationNews({ items }: { items: NewsItems[] }) {
 
     // Navigasi
     navigate(`/cnn-news/${finalType}/${slug}`, {
-      state: { newsItem: item },
+      state: { newsItem: item, allNews: items },
     });
   };
   return (

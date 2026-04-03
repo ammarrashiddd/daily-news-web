@@ -41,7 +41,7 @@ export default function HeadlineNews({
 
     // Eksplorasi tipe dari link asli jika params.type tidak ada
     const categoryFromLink = item.link.split("/")[3];
-    const finalType = type || categoryFromLink || "nasional";
+    const finalType = type || categoryFromLink;
 
     // Buat slug dari judul
     const slug = item.title
@@ -51,7 +51,7 @@ export default function HeadlineNews({
 
     // Navigasi
     navigate(`/cnn-news/${finalType}/${slug}`, {
-      state: { newsItem: item },
+      state: { newsItem: item, allNews: items },
     });
   };
 
