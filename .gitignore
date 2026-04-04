@@ -1,4 +1,4 @@
-# Logs
+# --- LOGS & DEBUG ---
 logs
 *.log
 npm-debug.log*
@@ -7,18 +7,25 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# --- DEPENDENCIES ---
+# Menutup node_modules di root dan di dalam folder server
 node_modules
+/server/node_modules
 dist
 dist-ssr
-*.local
+build/
+
+# --- ENVIRONMENT VARIABLES (SANGAT PENTING) ---
+# Menutup semua file .env di root maupun di dalam folder server
 .env
 .env.local
 .env.development.local
 .env.test.local
 .env.production.local
-node_modules/
+server/.env
+server/.env.local
 
-# Editor directories and files
+# --- OS & EDITORS ---
 .vscode/*
 !.vscode/extensions.json
 .idea
@@ -28,3 +35,8 @@ node_modules/
 *.njsproj
 *.sln
 *.sw?
+Thumbs.db
+
+# --- VITE & REACT SPECIFIC ---
+.pnpm-debug.log*
+.eslintcache
