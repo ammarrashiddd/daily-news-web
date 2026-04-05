@@ -20,7 +20,7 @@ interface NewsResponse {
 }
 
 export default function useHeadline() {
-  const { data, loading, error } = useApi<NewsResponse>("/api/cnn-news");
+  const { data, loading, error } = useApi<NewsResponse>(`/api/cnn-news`);
 
   return { data, loading, error };
 }

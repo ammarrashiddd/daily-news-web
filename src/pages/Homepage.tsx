@@ -14,6 +14,7 @@ export default function Homepage() {
   const { data, loading, error } = useHeadline();
   const [searchQuery, setSearchQuery] = useState("");
 
+  // Data tidak akan berubah posisinya meskipun kita mengetik di search bar
   const allCategorizedData = useMemo(() => {
     if (!data?.data) return null;
 
@@ -22,10 +23,11 @@ export default function Homepage() {
     return {
       headlineData: shuffled.slice(0, 6),
       populerData: shuffled.slice(6, 9),
-      rekomendasiData: shuffled.slice(0, 100),
+      rekomendasiData: shuffled, // Ambil semua untuk difilter nanti
     };
-  }, [data]);
+  }, [data]); // Hanya dijalankan ulang jika 'data' dari API berubah
 
+  // 3. Gunakan useMemo untuk filtering agar lebih efisien
   const filteredNews = useMemo(() => {
     const source = allCategorizedData?.rekomendasiData || [];
     if (!searchQuery) return source;
@@ -61,6 +63,7 @@ export default function Homepage() {
         </p>
         <PopulerNews
           items={allCategorizedData.populerData}
+          allNews={data?.data}
           direction="grid-cols-3"
           margin="my-12"
           divide="divide-x-2 divide-gray-200"

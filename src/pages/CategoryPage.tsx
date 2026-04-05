@@ -17,29 +17,19 @@ export default function CategoryPage() {
   const { data, loading, error } = useCategory(type || "");
   const [searchQuery, setSearchQuery] = useState("");
 
-  // use memo agar tidak re-render
   const allCategorizedData = useMemo(() => {
     if (!data?.data) return null;
 
     const shuffled = shuffledData(data.data);
 
     return {
-      headlineData: shuffled.slice(
-        0,
-        6,
-      ) /*mengambil 6 data pertama untuk headline */,
-      populerData: shuffled.slice(
-        6,
-        12,
-      ) /*mengambil 3 data berikutnya untuk populer */,
-      rekomendasiData: shuffled.slice(
-        0,
-        100,
-      ) /*mengambil 100 data pertama untuk rekomendasi */,
+      headlineData: shuffled.slice(0, 6),
+      populerData: shuffled.slice(6, 12),
+      rekomendasiData: shuffled.slice(0, 100), // Gunakan full shuffled data untuk difilter
     };
-  }, [data]);
+  }, [data]); // Diacak ulang hanya jika data berubah atau pindah kategori (type)
 
-  // pakai useMemo untuk filter data rekomendasi berdasarkan search query, agar tidak re-render setiap kali search query berubah
+  // 3. Gunakan useMemo untuk Filtering
   const filteredNews = useMemo(() => {
     const source = allCategorizedData?.rekomendasiData || [];
     if (!searchQuery) return source;
@@ -73,8 +63,12 @@ export default function CategoryPage() {
           />
         </section>
         <section className="max-w-1/3">
+          <p className="border-l-4 border-primary-500 body-medium-semibold pl-2 py-1 mb-8">
+            Berita Populer
+          </p>
           <PopulerNews
             items={allCategorizedData.populerData}
+            allNews={data?.data}
             direction="grid-rows-3"
           />
         </section>

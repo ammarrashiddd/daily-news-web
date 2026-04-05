@@ -10,12 +10,14 @@ interface NewsItems {
 }
 
 export default function PopulerNews({
-  items,
+  items, // Berita yang akan ditampilkan (bisa sudah di-slice dari luar)
+  allNews, // TAMBAHKAN INI: Seluruh daftar berita tanpa potongan
   direction,
   margin,
   divide,
 }: {
   items: NewsItems[];
+  allNews?: NewsItems[]; // Tambahkan props untuk menampung data master
   direction: string;
   margin?: string;
   divide?: string;
@@ -23,7 +25,6 @@ export default function PopulerNews({
   const navigate = useNavigate();
   const { goToDetail } = useDetailNavigation();
 
-  // Format tanggal ke format Indonesia
   const formatDate = (dateString: string) => {
     const date = new Date(dateString);
     return date.toLocaleDateString("id-ID", {
@@ -34,10 +35,9 @@ export default function PopulerNews({
   };
 
   return (
-    <div className={` ${margin} w-full h-auto}`}>
+    <div className={` ${margin} w-full h-auto`}>
       <div className={`grid ${direction} gap-12 ${divide} justify-between`}>
-        {items.slice(0, 6).map((item, index) => {
-          // Ambil kategori dari link berita
+        {items.map((item, index) => {
           const category = item.link.split("/")[3] || "Umum";
 
           return (
@@ -45,18 +45,18 @@ export default function PopulerNews({
               key={index}
               className={`flex items-start gap-4 cursor-pointer relative pr-8`}
             >
-              {/* gambar */}
+              {/* Gambar */}
               <div className="relative shrink-0">
                 <div className="w-32 h-20 md:w-36 md:h-24 overflow-hidden rounded-lg">
                   <img
                     src={item.image.small}
                     alt={item.title}
-                    onClick={() => goToDetail(item, items)}
-                    className="w-full h-full object-cover hover:cursor-pointer hover:brightness-80"
+                    // GUNAKAN allNews (jika ada) agar data tidak berkurang
+                    onClick={() => goToDetail(item, allNews || items)}
+                    className="w-full h-full object-cover hover:brightness-80"
                   />
                 </div>
-                {/* Nomor */}
-                <div className="absolute -top-2 -left-2 w-7 h-7 bg-dark-500 text-white body-small-semibold rounded-full flex items-center justify-center text-xs font-bold z-10">
+                <div className="absolute -top-2 -left-2 w-7 h-7 bg-dark-500 text-white rounded-full flex items-center justify-center text-xs font-bold z-10">
                   {index + 1}
                 </div>
               </div>
@@ -65,22 +65,24 @@ export default function PopulerNews({
               <div className="flex flex-col justify-between">
                 <p
                   className="body-medium-semibold hover:underline underline-offset-2"
-                  onClick={() => goToDetail(item, items)}
+                  // GUNAKAN allNews (jika ada) agar data tidak berkurang
+                  onClick={() => goToDetail(item, allNews || items)}
                 >
                   {item.title}
                 </p>
 
-                <div className="mt-2 flex items-center gap-2 body-xs-medium text-gray-500">
+                <div className="mt-2 flex items-center gap-2 text-gray-500 text-xs">
                   <span
-                    className="text-blue-500 uppercase hover:underline underline-offset-2"
-                    onClick={() => navigate(`/cnn-news/${category}`)}
+                    className="text-blue-500 uppercase hover:underline cursor-pointer"
+                    onClick={(e) => {
+                      e.stopPropagation(); // Biar tidak trigger click detail
+                      navigate(`/cnn-news/${category}`);
+                    }}
                   >
                     {category}
                   </span>
                   <span className="text-gray-300">•</span>
-                  <span className="text-gray-400">
-                    {formatDate(item.isoDate)}
-                  </span>
+                  <span>{formatDate(item.isoDate)}</span>
                 </div>
               </div>
             </div>

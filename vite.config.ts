@@ -8,9 +8,12 @@ export default defineConfig({
   server: {
     proxy: {
       "/api": {
-        target: "https://berita-indo-api-next.vercel.app",
+        target: "http://localhost:10000",
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, "/api"),
+      },
+      "/scrape": {
+        target: "http://localhost:10000",
+        changeOrigin: true,
       },
     },
   },
