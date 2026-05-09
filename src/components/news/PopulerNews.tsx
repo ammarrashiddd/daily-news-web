@@ -1,5 +1,9 @@
-import { useNavigate } from "react-router";
+"use client";
+
+import { useRouter } from "next/navigation";
 import useDetailNavigation from "../../hooks/utils/useDetailNavigation";
+import Link from "next/link";
+import Image from "next/image";
 
 interface NewsItems {
   title: string;
@@ -10,19 +14,19 @@ interface NewsItems {
 }
 
 export default function PopulerNews({
-  items, // Berita yang akan ditampilkan (bisa sudah di-slice dari luar)
-  allNews, // TAMBAHKAN INI: Seluruh daftar berita tanpa potongan
+  items,
+  allNews,
   direction,
   margin,
   divide,
 }: {
   items: NewsItems[];
-  allNews?: NewsItems[]; // Tambahkan props untuk menampung data master
+  allNews?: NewsItems[];
   direction: string;
   margin?: string;
   divide?: string;
 }) {
-  const navigate = useNavigate();
+  const router = useRouter();
   const { goToDetail } = useDetailNavigation();
 
   const formatDate = (dateString: string) => {
@@ -51,9 +55,8 @@ export default function PopulerNews({
                   <img
                     src={item.image.small}
                     alt={item.title}
-                    // GUNAKAN allNews (jika ada) agar data tidak berkurang
                     onClick={() => goToDetail(item, allNews || items)}
-                    className="w-full h-full object-cover hover:brightness-80"
+                    className="w-full h-full object-cover hover:brightness-80 transition-all duration-300"
                   />
                 </div>
                 <div className="absolute -top-2 -left-2 w-7 h-7 bg-dark-500 text-white rounded-full flex items-center justify-center text-xs font-bold z-10">
@@ -64,8 +67,7 @@ export default function PopulerNews({
               {/* Teks */}
               <div className="flex flex-col justify-between">
                 <p
-                  className="body-medium-semibold hover:underline underline-offset-2"
-                  // GUNAKAN allNews (jika ada) agar data tidak berkurang
+                  className="body-medium-semibold hover:underline underline-offset-2 transition-colors duration-200"
                   onClick={() => goToDetail(item, allNews || items)}
                 >
                   {item.title}
@@ -73,10 +75,10 @@ export default function PopulerNews({
 
                 <div className="mt-2 flex items-center gap-2 text-gray-500 text-xs">
                   <span
-                    className="text-blue-500 uppercase hover:underline cursor-pointer"
+                    className="text-blue-500 uppercase hover:underline cursor-pointer font-bold"
                     onClick={(e) => {
-                      e.stopPropagation(); // Biar tidak trigger click detail
-                      navigate(`/cnn-news/${category}`);
+                      e.stopPropagation();
+                      router.push(`/cnn-news/${category}`);
                     }}
                   >
                     {category}

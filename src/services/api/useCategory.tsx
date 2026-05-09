@@ -21,7 +21,7 @@ interface NewsResponse {
 
 export default function useCategory(type: string) {
   const { data, loading, error } = useApi<NewsResponse>(
-    `/api/cnn-news/${type}`,
+    `${process.env.NEXT_PUBLIC_INTERNAL_API_URL}/cnn-news/${type}`,
   );
 
   return { data, loading, error };

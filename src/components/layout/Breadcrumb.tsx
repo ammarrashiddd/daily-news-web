@@ -1,25 +1,27 @@
-import { CaretRightIcon } from "@phosphor-icons/react";
-import { Link, useLocation } from "react-router";
+"use client";
+
+import { CaretRight as CaretRightIcon } from "@phosphor-icons/react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Breadcrumb() {
-  const location = useLocation();
-  const segments = location.pathname.split("/").filter(Boolean);
+  const pathname = usePathname();
+  const segments = pathname.split("/").filter(Boolean);
 
   return (
     <nav className="flex items-center gap-2 text-xs md:text-sm mb-8 animate-fade">
-      {/* link beranda selalu ada, lalu link kategori, lalu link detail (jika ada) */}
       <Link
-        to="/"
+        href="/"
         className="text-gray-400 hover:text-primary-500 transition-colors"
       >
         Beranda
       </Link>
 
       {segments.map((segment, idx) => {
-        // skip index ke-0 (cnn-news atau first segment)
+        // skip index ke-0 (cnn-news)
         if (idx === 0) return null;
 
-        const to = "/" + segments.slice(0, idx + 1).join("/");
+        const href = "/" + segments.slice(0, idx + 1).join("/");
         const isLast = idx === segments.length - 1;
         const displayText = segment.replace(/-/g, " ");
 
@@ -36,7 +38,7 @@ export default function Breadcrumb() {
               </span>
             ) : (
               <Link
-                to={to}
+                href={href}
                 className="text-gray-400 hover:text-primary-500 transition-colors capitalize"
               >
                 {displayText}
