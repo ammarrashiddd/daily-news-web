@@ -2,7 +2,6 @@
 
 Berita Kini adalah aplikasi portal berita modern yang dibangun menggunakan **Next.js**. Aplikasi ini menyajikan berita terbaru dari berbagai kategori dengan desain yang bersih, responsif, dan premium.
 
-![Berita Kini Screenshot](https://raw.githubusercontent.com/ammarrashiddd/daily-news-web/main/public/assets/logos/Standard%20Collection%2010%20Blue.svg) *<!-- Replace with actual screenshot if available -->*
 
 ## ✨ Fitur Utama
 
