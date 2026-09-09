@@ -82,3 +82,11 @@ Buka [http://localhost:3000](http://localhost:3000) di browser Anda.
 - `src/services`: Logika fetching data dan hooks API.
 - `src/assets`: Gambar, logo, dan file statis lainnya.
 - `public`: Aset publik yang dapat diakses langsung.
+
+---
+
+## Preview Aplikasi
+
+<p align="center">
+  <img width="3860" height="4836" alt="2" src="https://github.com/user-attachments/assets/c9a0ad12-c022-45af-bf31-eaba34d9a3a2" />
+</p>
